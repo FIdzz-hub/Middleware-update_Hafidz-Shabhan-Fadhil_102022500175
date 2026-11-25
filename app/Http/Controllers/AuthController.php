@@ -32,30 +32,11 @@ class AuthController extends Controller
             ->onlyInput('email');
     }
 
-
-        // return back()->withErrors([
-        //     'email' => 'Email atau password salah.',
-        // ])->onlyInput('email');
-
-        // if (!$user || $user->password !== $credentials['password']) {
-        //     return back()
-        //         ->withErrors([
-        //             'email' => 'Email atau password salah.',
-        //         ])
-        //         ->onlyInput('email');
-        // }
-
         Auth::login($user);
 
         $request->session()->regenerate();
 
         return redirect()->route('barang.index');
-
-        // if ($user->role === 'admin') {
-        //     return redirect()->route('barang.index');
-        // }
-
-        // return redirect()->route('user.welcome');
     }
 
     public function logout(Request $request)
