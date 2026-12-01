@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-// use Illuminate\Support\Facades\Hash;
 use App\Models\User;
-
 
 class AuthController extends Controller
 {
@@ -25,18 +23,19 @@ class AuthController extends Controller
         $user = User::where('email', $credentials['email'])->first();
 
         if (!$user || $user->password !== $credentials['password']) {
-        return back()
-            ->withErrors([
-                'email' => 'Email atau password salah.',
-            ])
-            ->onlyInput('email');
-    }
+            return back()
+                ->withErrors([
+                    'email' => 'Email atau password salah.',
+                ])
+                ->onlyInput('email');
+        }
 
         Auth::login($user);
 
         $request->session()->regenerate();
 
-        return redirect()->route('barang.index');
+        // Setelah login berhasil, masuk ke dashboard
+        return redirect()->route('dashboard');
     }
 
     public function logout(Request $request)

@@ -1,4 +1,4 @@
-body {
+/* body {
   background: #f5f6f8;
   color: #25282d;
   font-family: Arial, Helvetica, sans-serif;
@@ -289,4 +289,292 @@ textarea.form-control {
     flex: 1;
     min-width: 0;
   }
+} */
+
+
+/* ===== LAYOUT UTAMA ===== */
+
+body {
+    margin: 0;
+    background: #f4f6f6;
+    font-family: Arial, sans-serif;
+    color: #263238;
 }
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    width: 190px;
+    min-width: 190px;
+    background: #126765;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.sidebar-brand {
+    padding: 22px 16px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: normal;
+    color: #c9e4e1;
+}
+
+.sidebar-menu {
+    padding: 20px 10px;
+}
+
+.menu-label {
+    padding-left: 10px;
+    font-size: 10px;
+    color: #b9d8d5;
+    font-weight: bold;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    color: #eaf5f4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: rgba(255,255,255,0.18);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #b9d8d5;
+}
+
+/* ===== AREA KONTEN ===== */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 60px;
+    padding: 12px 25px;
+    background: white;
+    border-bottom: 1px solid #e5eaea;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar h6 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.topbar-user form {
+    margin: 0;
+}
+
+.btn-logout {
+    border: none;
+    border-radius: 4px;
+    padding: 7px 15px;
+    background: #a94442;
+    color: white;
+    font-size: 12px;
+}
+
+.btn-logout:hover {
+    background: #873b39;
+}
+
+.content-area {
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* ===== DASHBOARD ===== */
+
+.welcome-section {
+    margin-bottom: 22px;
+}
+
+.welcome-section h4 {
+    margin-bottom: 5px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.welcome-section p {
+    margin: 0;
+    color: #727d80;
+    font-size: 13px;
+}
+
+.summary-card {
+    min-height: 105px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #126765;
+    color: white;
+    position: relative;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #d1e7e5;
+}
+
+.summary-card h3 {
+    margin: 8px 0 2px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.summary-card small {
+    font-size: 11px;
+    color: #d1e7e5;
+}
+
+/* ===== TABEL ===== */
+
+.content-card {
+    background: white;
+    border: 1px solid #e8eeee;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.card-heading {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e8eeee;
+}
+
+.card-heading h6 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.dashboard-table {
+    font-size: 12px;
+}
+
+.dashboard-table thead th {
+    padding: 13px 15px;
+    background: #f1f4f4;
+    color: #475456;
+    font-size: 11px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    padding: 13px 15px;
+    vertical-align: middle;
+}
+
+.card-footer-link {
+    padding: 12px 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.card-footer-link a {
+    color: #126765;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-footer-link a:hover {
+    text-decoration: underline;
+}
+
+.status-success {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #d9eee4;
+    color: #21764c;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 145px;
+        min-width: 145px;
+    }
+
+    .content-area {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .topbar-user {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .sidebar-brand {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 115px;
+        min-width: 115px;
+    }
+
+    .sidebar-brand {
+        padding: 15px 10px;
+        font-size: 15px;
+    }
+
+    .menu-link {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .topbar-user span {
+        display: none;
+    }
+
+    .content-area {
+        padding: 12px;
+    }
+}
+
